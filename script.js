@@ -24,30 +24,68 @@ function DomElement(selector, height, width, bg, fontSize) {
             width: ${this.width};
             background: ${this.bg};
             font-size: ${this.fontSize};
+            position: absolute;
+            left: 0px;
+            top: 0px;
         `;
 
-        element.textContent = 'Это созданный DOM-элемент!';
-
         document.body.append(element);
+
+        this.element = element;
+
+        return element;
     };
 }
 
-const block = new DomElement(
-    '.block',
-    '150px',
-    '300px',
-    'lightblue',
-    '20px'
-);
+function handleKeydown(callback) {
+    document.addEventListener('keydown', callback);
+}
 
-const blockBest = new DomElement(
-    '#best',
-    '150px',
-    '300px',
-    'lightblue',
-    '20px'
-);
+document.addEventListener('DOMContentLoaded', function () {
 
-block.createElement();
+    const square = new DomElement(
+        '.square',
+        '100px',
+        '100px',
+        'tomato',
+        '16px'
+    );
+    square.createElement();
 
-blockBest.createElement();
+    handleKeydown(function (event) {
+
+        const step = 10;
+
+        let top = parseInt(square.element.style.top);
+        let left = parseInt(square.element.style.left);
+
+        switch (event.key) {
+            case 'ArrowUp':
+                top -= step;
+                break;
+
+            case 'ArrowDown':
+                top += step;
+                break;
+
+            case 'ArrowLeft':
+                left -= step;
+                break;
+
+            case 'ArrowRight':
+                left += step;
+                break;
+
+            default:
+                return;
+        }
+
+        square.element.style.top = `${top}px`;
+        square.element.style.left = `${left}px`;
+
+    });
+
+});
+
+
+
